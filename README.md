@@ -2,8 +2,17 @@
 
 **Code is cheaper. Judgment is not.**
 
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
+[![CI](https://github.com/starovidiu/engineering-judgment-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/starovidiu/engineering-judgment-lab/actions/workflows/ci.yml)
+[![Read on Medium](https://img.shields.io/badge/Medium-Read%20the%20article-black?logo=medium)](https://medium.com/@tmucb.all/the-most-valuable-developers-in-2027-wont-be-the-fastest-coders-2f328e948282)
 
-A practical companion to *The Most Valuable Developers in 2027 Won’t Be the Fastest Coders*, by Ovidiu Dumitru. The article URL will be added after publication.
+Five executable Python labs exploring architecture, domain invariants, security, verification and failure recovery through a simulated payment system.
+
+## Companion article
+
+**[The Most Valuable Developers in 2027 Won’t Be the Fastest Coders](https://medium.com/@tmucb.all/the-most-valuable-developers-in-2027-wont-be-the-fastest-coders-2f328e948282)** — by Ovidiu Dumitru.
+
+The article explains why engineering judgment becomes more valuable as AI accelerates code generation. This repository turns its five core skills into reproducible experiments with failure scenarios and regression tests.
 
 AI can generate implementations. Engineers remain responsible for architecture, business invariants, authorization, evidence and recovery.
 
@@ -12,6 +21,8 @@ AI can generate implementations. Engineers remain responsible for architecture, 
 Requires Python 3.11 or newer. No third-party dependencies, API keys, Docker or real payment services.
 
 ```bash
+git clone https://github.com/starovidiu/engineering-judgment-lab.git
+cd engineering-judgment-lab
 python -m judgment_lab.demo
 python -m unittest discover -s tests -v
 ```
@@ -31,11 +42,11 @@ Event: payment.succeeded:attempt-1 new receipt: False
 
 | Lab | Code | Failure to investigate |
 | --- | --- | --- |
-| Architecture | `store.py` | Database commit succeeds, message publication fails |
-| Domain knowledge | `money.py` | Rounding policy changes invoice totals |
-| Security | `store.py` | Authenticated actor attempts to access another account |
-| Verification | `tests/test_lab.py` | Two concurrent debits overspend a wallet |
-| Decomposition | `gateway.py` | Provider charges successfully but response is lost |
+| Architecture | [`store.py`](judgment_lab/store.py) | Database commit succeeds, message publication fails |
+| Domain knowledge | [`money.py`](judgment_lab/money.py) | Rounding policy changes invoice totals |
+| Security | [`store.py`](judgment_lab/store.py) | Authenticated actor attempts to access another account |
+| Verification | [`test_lab.py`](tests/test_lab.py) | Two concurrent debits overspend a wallet |
+| Decomposition | [`gateway.py`](judgment_lab/gateway.py) | Provider charges successfully but response is lost |
 
 Read [the lab guide](docs/LABS.md) and [the design boundaries](docs/DESIGN.md) before modifying the examples.
 
@@ -75,8 +86,12 @@ Educational code only. The fake provider is in-memory and its idempotency record
 
 ## Author and article
 
-Ovidiu Dumitru — [Medium](https://medium.com/@tmucb.all) · [Portfolio](https://ovidiu.dumitru.skilled.ro/)
+**Ovidiu Dumitru**
+
+- [Read the companion article on Medium](https://medium.com/@tmucb.all/the-most-valuable-developers-in-2027-wont-be-the-fastest-coders-2f328e948282)
+- [Medium profile](https://medium.com/@tmucb.all)
+- [Portfolio](https://ovidiu.dumitru.skilled.ro/)
 
 ## License
 
-No redistribution license is granted in this draft package. The repository owner should select a license before public release; see `LICENSE-NOTE.md`.
+See the repository’s [LICENSE](LICENSE) file for the applicable license terms.
